@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEOWTON AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    --bg-color: #090909;
+    --panel-color: #111111;
+    --text-color: #ffffff;
+    --muted-text: #888888;
+    --border-color: #292929;
+    --hover-color: #222222;
+
+    background: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    display: flex;
+    transition: background 0.3s, color 0.3s;
+}
+
+body.light-theme {
+    --bg-color: #ffffff;
+    --panel-color: #f5f5f5;
+    --text-color: #111111;
+    --muted-text: #666666;
+    --border-color: #dddddd;
+    --hover-color: #eeeeee;
+}
+
+.sidebar {
+    width: 260px;
+    background: var(--panel-color);
+    padding: 20px;
+    border-right: 1px solid var(--border-color);
+    color: var(--text-color);
+    transition: background 0.3s, color 0.3s;
+}
+
+.logo {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    margin: 0 auto 20px;
+    filter: invert(1);
+}
+
+/* Light Mode */
+body.light-theme .logo {
+    filter: none;
+}
+
+.new-chat {
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    color: var(--text-color);
+    border: 1.5px solid var(--text-color);
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.new-chat:hover {
+    background: var(--hover-color);
+}
+
+.sidebar {
+    width: 22%;
+    min-width: 260px;
+    max-width: 360px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    background: var(--panel-color);
+    padding: 24px 20px;
+    border-right: 1px solid var(--border-color);
+    color: var(--text-color);
+    transition: background 0.3s, color 0.3s;
+}
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0 15px;
+}
+
+.history-heading h3 {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.delete-history {
+    background: transparent;
+    color: var(--text-color);
+    border: 1.5px solid var(--text-color);
+    padding: 7px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.3s, color 0.3s;
+}
+
+.delete-history:hover {
+    background: var(--hover-color);
+}
+
+.history-item {
+    padding: 12px;
+    border-radius: 8px;
+    color: var(--text-color);
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.history-item:hover {
+    background: var(--hover-color);
+}
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.3s, color 0.3s;
+}
+
+.header {
+    width: 100%;
+    min-height: 100px;
+    padding: 28px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    box-sizing: border-box;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: var(--text-color);
+    border: 1.5px solid var(--text-color);
+    border-radius: 30px;
+    padding: 12px 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.header-controls button:hover {
+    background: var(--hover-color);
+}
+
+.chat-area {
+    width: 100%;
+    max-width: none;
+    flex: 1;
+    overflow-y: auto;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+.welcome {
+    text-align: center;
+    margin-top: 100px;
+    color: var(--text-color);
+    transition: color 0.3s;
+}
+
+.welcome h1 {
+    color: var(--text-color);
+    margin-bottom: 12px;
+}
+
+.message {
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--panel-color);
+    color: var(--text-color);
+    transition: background 0.3s, color 0.3s;
+}
+
+.user {
+    background: var(--panel-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    margin-left: 15%;
+}
+
+.bot {
+    background: var(--panel-color);
+    color: var(--text-color);
+    border-left: 3px solid var(--border-color);
+    margin-right: 10%;
+}
+
+.input-area {
+    width: calc(100% - 44px);
+    max-width: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    margin: 0 22px 22px;
+    background: var(--bg-color);
+    border: 1.5px solid var(--text-color);
+    border-radius: 22px;
+    box-sizing: border-box;
+}
+
+.composer-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+    font-size: 23px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.composer-icon:first-child {
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid var(--text-color);
+    border-radius: 50%;
+    font-size: 25px;
+}
+
+.input-area .attachment-button {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: var(--text-color);
+    border: 1.5px solid var(--text-color);
+    border-radius: 50%;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.composer-divider {
+    width: 1px;
+    height: 30px;
+    background: var(--border-color);
+    flex-shrink: 0;
+}
+
+#messageInput {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    padding: 10px;
+}
+
+#messageInput::placeholder {
+    color: var(--muted-text);
+}
+
+.input-area button {
+    background: #9BD3FF;
+    color: #102030;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.input-area button:hover {
+    background: #7FC4FA;
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 150px;
+        padding: 10px;
+    }
+
+    .chat-area {
+        padding: 12px;
+    }
+}
+.selected-files {
+    width: calc(100% - 44px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 22px 10px;
+}
+
+.selected-file {
+    padding: 8px 12px;
+    background: var(--panel-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+.selected-file {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.remove-file {
+    background: transparent;
+    color: var(--text-color);
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0 5px;
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+ <img src="/static/meowton-logo-transparent.png"
+     class="logo"
+     alt="MEOWTON Logo">
+
+    <button class="new-chat" onclick="newChat()">+ New Chat</button>
+
+    <div class="history-heading">
+    <h3>Chat History</h3>
+    <button class="delete-history" onclick="deleteHistory()">Delete All</button>
+</div>
+
+<div id="history"></div>
+
+</aside>
+
+<main class="main">
+<header class="header">
+    <div class="header-controls">
+
+        <button id="voiceButton" onclick="toggleVoice()">
+            🔊 VOICE ON
+        </button>
+
+        <button id="themeButton" onclick="toggleTheme()">
+            ☀️ LIGHT MODE
+        </button>
+
+    </div>
+</header>
+    <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+            <h1>Welcome to MEOWTON</h1>
+            <p>Your personal AI assistant.</p>
+            <p style="color: var(--muted-text); margin-top: 10px;">
+                How can I help you today?
+            </p>
+        </div>
+    </section>
+
+<div id="selectedFiles" class="selected-files"></div>
+<div class="input-area">
+
+    <input type="file"
+       id="attachmentInput"
+       accept="image/*,video/*,application/pdf,.pdf,application/x-pdf"
+       multiple
+       hidden
+       onchange="handleFiles(this.files)">
+
+<button type="button"
+        class="attachment-button"
+        onclick="document.getElementById('attachmentInput').click()">
+    +
+</button>
+
+    <span class="composer-divider"></span>
+
+    <input id="messageInput"
+           type="text"
+           placeholder="Message MEOWTON..."
+           onkeydown="if(event.key==='Enter') sendMessage()">
+
+    <button type="button"
+        class="composer-icon microphone-button"
+        onclick="startVoiceInput()"
+        aria-label="Voice input">
+
+    <svg viewBox="0 0 24 24"
+         width="25"
+         height="25"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+        <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+        <path d="M5 10v2a7 7 0 0 0 14 0v-2"></path>
+        <path d="M12 19v3"></path>
+        <path d="M8 22h8"></path>
+    </svg>
+
+</button>
+
+    <span class="composer-divider"></span>
+
+    <button onclick="sendMessage()">Send</button>
+
+</div>
+</main>
+
+<script>
+let chats = JSON.parse(localStorage.getItem("meowtonChats") || "[]");
+let currentChat = null;
+let selectedAttachments = [];
+
+function handleFiles(files) {
+    selectedAttachments = [
+        ...selectedAttachments,
+        ...Array.from(files)
+    ];
+
+    document.getElementById("attachmentInput").value = "";
+
+    renderSelectedFiles();
+}
+
+function renderSelectedFiles() {
+    const container = document.getElementById("selectedFiles");
+    container.innerHTML = "";
+
+    selectedAttachments.forEach((file, index) => {
+        const item = document.createElement("div");
+        item.className = "selected-file";
+
+        const name = document.createElement("span");
+        name.textContent = file.name;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.textContent = "×";
+        removeButton.className = "remove-file";
+
+        removeButton.onclick = function() {
+            selectedAttachments.splice(index, 1);
+            renderSelectedFiles();
+        };
+
+        item.appendChild(name);
+        item.appendChild(removeButton);
+        container.appendChild(item);
+    });
+}
+
+let voiceEnabled = true;
+
+function toggleVoice() {
+    voiceEnabled = !voiceEnabled;
+
+    const button = document.getElementById("voiceButton");
+
+    button.textContent = voiceEnabled
+        ? "🔊 VOICE ON"
+        : "🔇 VOICE OFF";
+}
+
+function startVoiceInput() {
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        alert("Voice input is not supported in this browser. Try Chrome.");
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    const micButton = document.querySelector(".microphone-button");
+
+    micButton.disabled = true;
+
+    recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        const input = document.getElementById("messageInput");
+
+        input.value = (input.value + " " + transcript).trim();
+        input.focus();
+    };
+
+    recognition.onerror = function(event) {
+        alert("Microphone error: " + event.error +
+              ". Check your microphone permission.");
+    };
+
+    recognition.onend = function() {
+        micButton.disabled = false;
+    };
+
+    try {
+        recognition.start();
+    } catch (error) {
+        micButton.disabled = false;
+        alert("Could not start microphone. Please try again.");
+    }
+}
+
+function applyTheme(theme) {
+    const isLight = theme === "light";
+
+    document.body.classList.toggle("light-theme", isLight);
+
+    const button = document.getElementById("themeButton");
+
+    button.textContent = isLight
+        ? "🌙 DARK MODE"
+        : "☀️ LIGHT MODE";
+}
+
+function toggleTheme() {
+    const isLight = document.body.classList.contains("light-theme");
+    const newTheme = isLight ? "dark" : "light";
+
+    applyTheme(newTheme);
+    localStorage.setItem("meowtonTheme", newTheme);
+}
+
+applyTheme(localStorage.getItem("meowtonTheme") || "dark");
+
+function saveChats() {
+    localStorage.setItem("meowtonChats", JSON.stringify(chats));
+}
+
+function deleteHistory() {
+    if (chats.length === 0) {
+        alert("No chat history to delete!");
+        return;
+    }
+
+    if (confirm("Are you sure you want to delete all chat history?")) {
+        chats = [];
+        currentChat = null;
+
+        saveChats();
+        renderHistory();
+        newChat();
+
+        alert("Chat history deleted successfully!");
+    }
+}
+
+function renderHistory() {
+    const history = document.getElementById("history");
+    history.innerHTML = "";
+
+    chats.forEach((chat, index) => {
+        const item = document.createElement("div");
+        item.className = "history-item";
+        item.textContent = chat.title;
+        item.onclick = () => openChat(index);
+        history.appendChild(item);
+    });
+}
+
+function showMessage(sender, text) {
+    document.getElementById("welcome")?.remove();
+
+    const area = document.getElementById("chatArea");
+    const message = document.createElement("div");
+
+    message.className = "message " + sender;
+    message.textContent = text;
+
+    area.appendChild(message);
+    area.scrollTop = area.scrollHeight;
+}
+
+function showAttachmentCards(files) {
+    const area = document.getElementById("chatArea");
+
+    const container = document.createElement("div");
+    container.className = "attachment-message";
+
+    files.forEach(file => {
+        const card = document.createElement("div");
+        card.className = "attachment-card";
+
+        if (file.type && file.type.startsWith("image/") && file instanceof Blob) {
+            const img = document.createElement("img");
+            img.src = URL.createObjectURL(file);
+            img.alt = file.name;
+            img.className = "attachment-preview";
+            card.appendChild(img);
+        } else {
+            const icon = document.createElement("span");
+
+            icon.textContent = file.type === "application/pdf" ? "PDF" : "FILE";
+            icon.className = "attachment-file-icon";
+
+            const name = document.createElement("span");
+            name.textContent = file.name;
+
+            card.appendChild(icon);
+            card.appendChild(name);
+
+            if (file.type === "application/pdf" && file instanceof Blob) {
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(file);
+                link.target = "_blank";
+                link.rel = "noopener";
+                link.textContent = "Open PDF";
+                card.appendChild(link);
+            }
+        }
+
+        container.appendChild(card);
+    });
+
+    area.appendChild(container);
+    area.scrollTop = area.scrollHeight;
+}
+
+
+
+function newChat() {
+    currentChat = null;
+    document.getElementById("chatArea").innerHTML = `
+        <div class="welcome" id="welcome">
+            <h1>Welcome to MEOWTON</h1>
+            <p>Your personal AI assistant.</p>
+            <p style="color: var(--muted-text); margin-top: 10px;">
+                How can I help you today?
+            </p>
+        </div>`;
+}
+
+function openChat(index) {
+    currentChat = index;
+    document.getElementById("chatArea").innerHTML = "";
+
+    chats[index].messages.forEach(message => {
+        showMessage(message.sender, message.text);
+    });
+}
+
+async function sendMessage() {
+    const input = document.getElementById("messageInput");
+    const text = input.value.trim();
+    const filesToSend = [...selectedAttachments];
+
+    if (!text && filesToSend.length === 0) return;
+
+    const loading = document.createElement("div");
+    loading.className = "message bot";
+    loading.textContent = "MEOWTON is thinking...";
+
+    document.getElementById("chatArea").appendChild(loading);
+
+    const formData = new FormData();
+
+    formData.append("message", text);
+    formData.append("voice", String(voiceEnabled));
+
+    filesToSend.forEach(file => {
+        formData.append("files", file, file.name);
+    });
+
+    try {
+        const response = await fetch("/chat", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Server error");
+        }
+
+        loading.remove();
+
+        input.value = "";
+
+        if (text) {
+            showMessage("user", text);
+        }
+
+if (filesToSend.length > 0) {
+    showAttachmentCards(filesToSend);
+}
+
+        if (currentChat === null) {
+            chats.unshift({
+                title: text
+                    ? text.slice(0, 30)
+                    : filesToSend[0].name.slice(0, 30),
+                messages: []
+            });
+
+            currentChat = 0;
+        }
+
+        const chat = chats[currentChat];
+
+        chat.messages.push({
+            sender: "user",
+            text: text,
+            attachments: filesToSend.map(file => ({
+                name: file.name,
+                type: file.type
+            }))
+        });
+
+        // Clear selected attachments after successful upload
+        selectedAttachments = [];
+
+        document.getElementById("attachmentInput").value = "";
+        renderSelectedFiles();
+
+        showMessage("bot", data.reply);
+
+        chat.messages.push({
+            sender: "bot",
+            text: data.reply
+        });
+
+        saveChats();
+        renderHistory();
+
+    } catch (error) {
+        loading.textContent = "Error: " + error.message;
+    }
+}
+
+renderHistory();
+</script>
+
+</body>
+</html>

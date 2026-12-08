@@ -1,0 +1,28 @@
+# API keys and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated voice
+meowton_voice.mp3
+
+# Uploaded and generated files
+uploads/
+generated/
+outputs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+voice.mp3
+index_backup.html
+test_voice.py
