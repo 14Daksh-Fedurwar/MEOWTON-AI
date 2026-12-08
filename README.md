@@ -111,7 +111,7 @@ http://127.0.0.1:8002
 
 **Daksh Fedurwar**
 
-Computer Engineering Student
+Electrical and Computer Engineering Student
 
 GitHub: https://github.com/14Daksh-Fedurwar
 
