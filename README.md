@@ -118,3 +118,10 @@ GitHub: https://github.com/14Daksh-Fedurwar
 ---
 
 *MEOWTON AI — A personal AI assistant project.*
+
+Copyright © 2026 MEOWTON.
+All Rights Reserved.
+
+Unauthorized copying, redistribution,
+or commercial use of this project's
+original code and assets is prohibited.
